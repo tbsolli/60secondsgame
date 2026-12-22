@@ -12,7 +12,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 url = 'http://127.0.0.1:%s/docs/' % server.server_port
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=shutil.which('chromium'))
-    t = b.new_page(viewport={'width':375,'height':812})
+    t = b.new_page(locale='nb-NO',viewport={'width':375,'height':812})
     t.set_default_timeout(3500)
     errors = []
     t.on('pageerror',lambda e: (errors.append(e),print(e)))
@@ -81,3 +81,20 @@ with sync_playwright() as p:
     t.get_by_text('Kunne ikke').wait_for()
     assert not errors,errors
     print('PASS')
+    t.context.set_offline(False)
+    t.get_by_text('Språk · English').click()
+    t.get_by_text('Start game').wait_for()
+    assert js('data.rounds===9')
+    for i in range(6):
+        js('selectMode(%s);start()'%i)
+        t.clock.run_for(3100)
+        assert t.text_content('#points')=='0 points'
+        assert 'Stage' in t.inner_text('#hint') or 'Find' in t.inner_text('#hint')
+        js('home()')
+    js('stats()')
+    assert '9 rounds · 1 daily win' in t.inner_text('body')
+    js('menu()')
+    t.get_by_text('Language · Norsk').click()
+    t.get_by_text('Start spill').wait_for()
+    assert not errors
+    print('Bilingual PASS')

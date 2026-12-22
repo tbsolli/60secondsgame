@@ -1,5 +1,5 @@
 const prefix = '60seconds-' + self.registration.scope
-const cacheName = prefix + '-1.0.0'
+const cacheName = prefix + '-1.1.0'
 const files = [
   './',
   './index.html',

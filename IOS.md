@@ -16,7 +16,7 @@ Prosjektet bruker Capacitor 8 og Swift Package Manager. Appen inneholder spillet
 
 ## Forslag til butikktekst
 
-**60 Seconds**  
+**60 Seconds**
 Seks spill på ett minutt
 
 Hvor mange riktige klarer du før klokken stopper? Treff lynet, husk mønsteret eller løs en tallrekke. Velg én av fem disipliner, eller prøv Mixed der oppgaven skifter hvert tiende sekund.
@@ -29,3 +29,18 @@ Spill uten konto og uten nett. Rekorder og progresjon lagres på enheten.
 - Søkeord: refleks,hukommelse,hoderegning,logikk,presisjon,reaksjon,utfordring
 - Personvern: https://tbsolli.github.io/60secondsgame/privacy.html
 - Brukerstøtte: https://tbsolli.github.io/60secondsgame/privacy.html#hjelp
+
+## English App Store draft
+
+**60 Seconds**
+Six modes. One minute.
+
+How many can you get right before time runs out? Tap the lightning bolt, repeat a pattern or solve a number sequence. Pick one of five challenges or play Mixed to switch modes every ten seconds.
+
+Keep your streak going to earn up to five times the points. Collect XP, unlock neon colors and take on the daily challenge. Share a scorecard or send a friend a link to beat your score in the web game.
+
+Play offline without an account. Your progress stays on your device.
+
+- Keywords: reflex,memory,math,logic,precision,reaction,puzzle,challenge
+- Privacy: https://tbsolli.github.io/60secondsgame/privacy-en.html
+- Support: https://tbsolli.github.io/60secondsgame/privacy-en.html#help

@@ -64,9 +64,16 @@ function tone(f) {
     data.sound = false
   }
 }
+const language=localStorage.getItem('seconds.language') || (/^(no|nb|nn)\b/i.test(navigator.language)?'nb':'en')
+document.documentElement.lang=language
+const tr=(nb,en)=>language==='en'?en:nb
+function switchLanguage(){
+ localStorage.setItem('seconds.language',tr('en','nb'))
+ location.reload()
+}
 const closeBtn =
-  '<button aria-label="Tilbake" onclick="home()">' + icon(9) + '</button>'
-const version = '1.0.0'
+  '<button aria-label="' + tr('Tilbake','Back') + '" onclick="home()">' + icon(9) + '</button>'
+const version = '1.1.0'
 data = {
   history: [],
   streak: data.day ? 1 : 0,
@@ -79,18 +86,18 @@ data = {
 const themes = ['#bcff35', '#52e7ff', '#d69aff', '#ffb84e']
 const rank = () => Math.min(100, 1 + Math.floor(data.xp / 500))
 const title = () =>
-  ['Nybegynner', 'Utfordrer', 'Sprinter', 'Ekspert', 'Mester', 'Legende'][
+  [tr('Nybegynner','Rookie'), tr('Utfordrer','Challenger'), 'Sprinter', tr('Ekspert','Expert'), tr('Mester','Master'), tr('Legende','Legend')][
     [3, 10, 25, 50, 100].filter((x) => rank() >= x).length
   ]
 const progress = () =>
-  `<section><em>Nivå ${rank()}</em><div class=track><div style="width:${rank() == 100 ? 100 : (data.xp % 500) / 5}%"></div></div>${rank() == 100 ? data.xp : (data.xp % 500) + ' / 500'} XP</section>`
+  `<section><em>${tr('Nivå','Level')} ${rank()}</em><div class=track><div style="width:${rank() == 100 ? 100 : (data.xp % 500) / 5}%"></div></div>${rank() == 100 ? data.xp : (data.xp % 500) + ' / 500'} XP</section>`
 const rules = [
-  'Treff lynet. To lyn krever to raske trykk.',
-  'Se mønsteret, og trykk i samme rekkefølge.',
-  'Finn riktig tall eller løs regnestykket.',
-  'Finn neste tall eller symbol i rekken.',
-  'Treff blinken før den forsvinner.',
-  'Ny oppgavekategori hvert tiende sekund.',
+  tr('Treff lynet. To lyn krever to raske trykk.','Tap the bolt. Double-tap two bolts.'),
+  tr('Se mønsteret, og trykk i samme rekkefølge.','Watch the pattern, then tap in the same order.'),
+  tr('Finn riktig tall eller løs regnestykket.','Pick the right number or solve the equation.'),
+  tr('Finn neste tall eller symbol i rekken.','Find the next number or symbol.'),
+  tr('Treff blinken før den forsvinner.','Hit the target before it disappears.'),
+  tr('Ny oppgavekategori hvert tiende sekund.','Switch modes every ten seconds.'),
 ]
 let misses,
   segment,
@@ -125,12 +132,12 @@ function home() {
   cancelAnimationFrame(frame)
   daily = false
   day = new Date().toDateString()
-  main.innerHTML = `<header><strong><i></i> 60 SECONDS</strong><button aria-label="Lyd" aria-pressed="${data.sound}" onclick="data.sound=!data.sound;save();home();tone(600)">${icon(data.sound ? 6 : 7)}</button><button aria-label="Meny" onclick="menu()"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M3 6h18M3 12h18M3 18h18"/></svg></button></header>
- <div class=hero><canvas></canvas><div class=dial><svg viewBox="0 0 200 200">${Array.from({ length: 60 }, (_, i) => `<path transform="rotate(${i * 6} 100 100)" stroke="var(--l)" stroke-width="${i % 5 ? 1.7 : 3}" d="M100 3V${i % 5 ? 12 : 18}"/>`).join('')}<circle cx="100" cy="100" r="78" fill="none" stroke="#bcff3533"/></svg><b>60</b><small>Sekunder</small></div></div>
- <div class=row><small>Velg modus</small><small id=best></small></div>
+  main.innerHTML = `<header><strong><i></i> 60 SECONDS</strong><button aria-label="${tr('Lyd','Sound')}" aria-pressed="${data.sound}" onclick="data.sound=!data.sound;save();home();tone(600)">${icon(data.sound ? 6 : 7)}</button><button aria-label="${tr('Meny','Menu')}" onclick="menu()"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" d="M3 6h18M3 12h18M3 18h18"/></svg></button></header>
+ <div class=hero><canvas></canvas><div class=dial><svg viewBox="0 0 200 200">${Array.from({ length: 60 }, (_, i) => `<path transform="rotate(${i * 6} 100 100)" stroke="var(--l)" stroke-width="${i % 5 ? 1.7 : 3}" d="M100 3V${i % 5 ? 12 : 18}"/>`).join('')}<circle cx="100" cy="100" r="78" fill="none" stroke="#bcff3533"/></svg><b>60</b><small>${tr('Sekunder','Seconds')}</small></div></div>
+ <div class=row><small>${tr('Velg modus','Choose mode')}</small><small id=best></small></div>
  <div class=grid>${names.map((n, i) => `<button class=mode style="--c:${colors[i]}" onclick="selectMode(${i});tone(400+${i}*60)">${icon(i)}${n}</button>`).join('')}</div>
- <button class=play onclick="start()">${icon(10)}Start spill</button>
- <button class=daily onclick="challenge()">${icon(11)}<span>Dagens utfordring<div>${task()} · ${data.day === day ? 'Fullført ✓' : '+100 XP'}</div></span>${icon(12)}</button>${progress()}`
+ <button class=play onclick="start()">${icon(10)}${tr('Start spill','Start game')}</button>
+ <button class=daily onclick="challenge()">${icon(11)}<span>${tr('Dagens utfordring','Daily challenge')}<div>${task()} · ${data.day === day ? tr('Fullført ✓','Complete ✓') : '+100 XP'}</div></span>${icon(12)}</button>${progress()}`
   selectMode(mode)
   waves()
   if (updateReady) showUpdate()
@@ -141,7 +148,7 @@ function selectMode(i) {
     b.classList.toggle('on', i === j)
     b.setAttribute('aria-pressed', i === j)
   })
-  $('#best').innerHTML = 'Rekord <em>' + data.best[i] + '</em>'
+  $('#best').innerHTML = tr('Rekord <em>','Best <em>') + data.best[i] + '</em>'
 }
 function waves() {
   const c = $('canvas')
@@ -172,15 +179,15 @@ function waves() {
 }
 addEventListener('resize', waves)
 function stats() {
-  main.innerHTML = `<header><h2>Personlige rekorder</h2>${closeBtn}</header>${progress()}<div class=panel>${names.map((n, i) => `<div class=row style="color:${colors[i]}">${icon(i)}<b style="margin-right:auto">${n}</b>${data.best[i]}</div>`).join('')}</div><p>${data.rounds} runder · ${data.days} daglige utfordringer fullført</p>${chart()}`
+  main.innerHTML = `<header><h2>${tr('Personlige rekorder','Personal bests')}</h2>${closeBtn}</header>${progress()}<div class=panel>${names.map((n, i) => `<div class=row style="color:${colors[i]}">${icon(i)}<b style="margin-right:auto">${n}</b>${data.best[i]}</div>`).join('')}</div><p>${data.rounds}${tr(' runder · ',' rounds · ')}${data.days}${tr(' daglige utfordringer fullført',data.days===1?' daily win':' daily wins')}</p>${chart()}`
 }
 const goal = () => 200 + (new Date(day).getDate() % 4) * 50
-const task = () => goal() + ' poeng i ' + names[new Date(day).getDate() % 6]
+const task = () => goal() + tr(' poeng i ',' points in ') + names[new Date(day).getDate() % 6]
 function challenge() {
   day = new Date().toDateString()
   mode = new Date(day).getDate() % 6
   daily = true
-  main.innerHTML = `<header><h2>Dagens utfordring</h2>${closeBtn}</header><h1 style="font-size:46px">${names[mode]}</h1><p>Få minst ${task()} på 60 sekunder.<br>${data.day === day ? 'Du har allerede fått dagens bonus.' : 'Belønning · 100 XP'}</p><button class=play onclick="start()">Start utfordring</button>`
+  main.innerHTML = `<header><h2>${tr('Dagens utfordring','Daily challenge')}</h2>${closeBtn}</header><h1 style="font-size:46px">${names[mode]}</h1><p>${tr('Få minst ','Score at least ')}${task()}${tr(' på 60 sekunder.',' in 60 seconds.')}<br>${data.day === day ? tr('Du har allerede fått dagens bonus.','You already earned today’s bonus.') : tr('Belønning · 100 XP','Reward · 100 XP')}</p><button class=play onclick="start()">${tr('Start utfordring','Start challenge')}</button>`
 }
 function start() {
   if (daily && day !== today()) return challenge()
@@ -218,7 +225,7 @@ function start() {
 }
 function begin() {
   main.className = 'playing'
-  main.innerHTML = `<header><h2 id=time>60</h2><b>${names[mode]}</b><button aria-label="Avbryt runden" onclick="home()">${icon(9)}</button></header><div class=track><div id=bar></div></div><div class=row><small id=points>0 poeng</small><em id=combo>0× combo</em></div><h2 id=prompt></h2><div class=board></div><p id=hint></p>`
+  main.innerHTML = `<header><h2 id=time>60</h2><b>${names[mode]}</b><button aria-label="${tr('Avbryt runden','End round')}" onclick="home()">${icon(9)}</button></header><div class=track><div id=bar></div></div><div class=row><small id=points>${tr('0 poeng','0 points')}</small><em id=combo>0× combo</em></div><h2 id=prompt></h2><div class=board></div><p id=hint></p>`
   lastSecond = 61
   end = performance.now() + 60000
   next()
@@ -255,8 +262,8 @@ function feedback(ok, gain, tier) {
   $('#combo').textContent =
     (tier === 5 ? 'FEVER ' : '') +
     combo +
-    ' på rad · ×' +
-    [1, '1,5', 2, 3, 4, 5][tier]
+    tr(' på rad · ×',' streak · ×') +
+    [1, tr('1,5','1.5'), 2, 3, 4, 5][tier]
   if (data.vibrate) navigator.vibrate?.(ok ? 9 : 35)
   if (reduced()) return
   const board = $('.board')
@@ -312,13 +319,13 @@ function next() {
   board.style.background = ''
   board.style.borderRadius = '20px'
   title.textContent = [
-    'Treff lynet',
-    'Husk rekkefølgen',
-    'Velg det minste tallet',
-    'Finn neste tall',
-    'Treff blinken',
+    tr('Treff lynet','Tap the bolt'),
+    tr('Husk rekkefølgen','Remember the sequence'),
+    tr('Velg det minste tallet','Pick the smallest number'),
+    tr('Finn neste tall','Find the next number'),
+    tr('Treff blinken','Hit the target'),
   ][kind]
-  hint.textContent = names[kind] + ' · Trinn ' + (level + 1)
+  hint.textContent = names[kind] + tr(' · Trinn ',' · Stage ') + (level + 1)
   function answer(ok) {
     if (
       locked ||
@@ -339,11 +346,11 @@ function next() {
     if (ok) correct++
     score += gain
     tone(ok ? 520 + Math.min(combo, 16) * 32 : 135)
-    $('#points').textContent = score + ' poeng'
+    $('#points').textContent = score + tr(' poeng',' points')
     feedback(ok, gain, tier)
     hint.innerHTML = ok
       ? '<em>+' + gain + '</em>'
-      : '<span style="color:#ff7187">Bom!</span>'
+      : '<span style="color:#ff7187">' + tr('Bom!','Miss!') + '</span>'
     timer = setTimeout(next, ok ? 115 : 390)
   }
   function grid(count, cols, fn) {
@@ -363,7 +370,7 @@ function next() {
     const b = grid(1, 1, () => answer(true))[0],
       s = 26 - level * 2
     b.className = 'hit target'
-    b.setAttribute('aria-label', 'Blink')
+    b.setAttribute('aria-label', tr('Blink','Target'))
     b.style.cssText =
       'width:' +
       s +
@@ -392,7 +399,7 @@ function next() {
     })
     cells[k].className = 'hit'
     cells[k].innerHTML = icon(0).repeat(hits)
-    if (hits === 2) title.textContent = 'Trykk to ganger'
+    if (hits === 2) title.textContent = tr('Trykk to ganger','Double tap')
     if (level) cells[(k + 1 + rand(n * n - 1)) % (n * n)].innerHTML = icon(4)
     timer = setTimeout(() => answer(false), 1900 - level * 215)
   } else if (kind === 1) {
@@ -412,7 +419,7 @@ function next() {
     function flash(i) {
       if (i === seq.length) {
         show = false
-        title.textContent = 'Gjenta mønsteret'
+        title.textContent = tr('Gjenta mønsteret','Repeat the pattern')
         return
       }
       let b = cells[seq[i]]
@@ -429,7 +436,7 @@ function next() {
     timer = setTimeout(() => flash(0), 330)
   } else {
     const logic = kind === 3
-    let size = logic || level < 2 ? 4 : 9,
+    let largest=false, size = logic || level < 2 ? 4 : 9,
       values = new Set(),
       key
     if (logic && rand(2)) {
@@ -443,7 +450,7 @@ function next() {
       key = line.pop()
       values = new Set(symbols)
       title.textContent = line.join(' ') + ' ?'
-      hint.textContent = 'Logic · Finn neste symbol'
+      hint.textContent = tr('Logic · Finn neste symbol','Logic · Find the next symbol')
     } else if (logic) {
       const a = rand(15) + 1,
         d = 1 + rand(4 + level * 3),
@@ -454,7 +461,7 @@ function next() {
       )
       key = seq.pop()
       title.textContent = seq.join(' · ') + ' · ?'
-      hint.textContent = 'Logic · Finn neste tall'
+      hint.textContent = tr('Logic · Finn neste tall','Logic · Find the next number')
       values.add(key)
     } else if (level && rand(2)) {
       let a = rand(10 + level * 6) + 10,
@@ -463,14 +470,14 @@ function next() {
       title.textContent = a + (minus ? ' − ' : ' + ') + b + ' = ?'
       key = minus ? a - b : a + b
       values.add(key)
-    } else if (rand(2)) title.textContent = 'Velg det største tallet'
+    } else if (rand(2)) { largest=true; title.textContent = tr('Velg det største tallet','Pick the largest number')}
     while (values.size < size)
       values.add(
         key !== undefined ? key + rand(13) - 6 : rand(15 + level * 180) + 1,
       )
     const v = shuffle([...values])
     if (key === undefined)
-      key = title.textContent.includes('største')
+      key = largest
         ? Math.max(...v)
         : Math.min(...v)
     grid(size, Math.sqrt(size), (i) => answer(v[i] === key)).forEach(
@@ -508,21 +515,21 @@ function finish() {
   const unlocked = badges()
     .filter((x, i) => x[1] && !before[i])
     .map((x) => x[0])
-  if (oldRank < rank()) unlocked.push('Nivå ' + rank())
+  if (oldRank < rank()) unlocked.push(tr('Nivå ','Level ') + rank())
   const target = rival?.score ?? (weekly ? 500 : daily ? goal() : null)
   main.innerHTML = `<header><h2>${names[mode]}</h2>${closeBtn}</header>
- <p>${record ? 'Ny personlig rekord!' : 'Rekord · ' + data.best[mode]}</p>
+ <p>${record ? tr('Ny personlig rekord!','New personal best!') : tr('Rekord · ','Best · ') + data.best[mode]}</p>
  <h1 class="${record ? 'record' : ''}">${score}</h1>
  <section class=metrics>${[
-   [correct, 'Riktige'],
-   [max, 'På rad'],
-   [Math.round((correct * 100) / (correct + misses || 1)) + '%', 'Treff'],
+   [correct, tr('Riktige','Correct')],
+   [max, tr('På rad','Streak')],
+   [Math.round((correct * 100) / (correct + misses || 1)) + '%', tr('Treff','Accuracy')],
  ]
    .map(([value, label]) => `<div><b>${value}</b>${label}</div>`)
    .join('')}</section>
- <p>${target !== null ? (rival ? (score > target ? 'Du vant!' : score === target ? 'Uavgjort' : 'Prøv igjen') : score >= target ? 'Fullført' : 'Mål') + ' · ' + target + ' poeng<br>' : ''}<em>+${xp} XP</em> ${unlocked.join(' · ')}</p>
- ${progress()}<button class=play onclick="start()">${icon(10)}Spill igjen</button>
- <div class=pair><button onclick="share(this)">Utfordre en venn</button><button onclick="card()">Resultatkort</button><button onclick="home()">Velg modus</button></div>`
+ <p>${target !== null ? (rival ? (score > target ? tr('Du vant!','You won!') : score === target ? tr('Uavgjort','Draw') : tr('Prøv igjen','Try again')) : score >= target ? tr('Fullført','Complete') : tr('Mål','Target')) + ' · ' + target + tr(' poeng<br>',' points<br>') : ''}<em>+${xp} XP</em> ${unlocked.join(' · ')}</p>
+ ${progress()}<button class=play onclick="start()">${icon(10)}${tr('Spill igjen','Play again')}</button>
+ <div class=pair><button onclick="share(this)">${tr('Utfordre en venn','Challenge a friend')}</button><button onclick="card()">${tr('Resultatkort','Scorecard')}</button><button onclick="home()">${tr('Velg modus','Choose mode')}</button></div>`
   tone(record ? 660 : 440)
   if (record) timer = setTimeout(() => tone(990), 150)
 }
@@ -533,15 +540,15 @@ async function share(button) {
     if (navigator.share)
       await navigator.share({
         title: '60 Seconds',
-        text: 'Slår du ' + score + ' i ' + names[mode] + '?',
+        text: tr('Slår du ','Can you beat ') + score + tr(' i ',' in ') + names[mode] + '?',
         url,
       })
     else {
       await navigator.clipboard.writeText(url)
-      button.textContent = 'Lenke kopiert ✓'
+      button.textContent = tr('Lenke kopiert ✓','Link copied ✓')
     }
   } catch (e) {
-    if (e.name !== 'AbortError') prompt('Kopier duell-lenken', url)
+    if (e.name !== 'AbortError') prompt(tr('Kopier duell-lenken','Copy challenge link'), url)
   }
 }
 function openLink() {
@@ -551,57 +558,58 @@ function openLink() {
   mode = +match[1]
   rival = { seed: +match[2], score: +match[3] }
   history.replaceState(null, '', location.pathname + location.search)
-  main.innerHTML = `<header><h2>Venneduell</h2>${closeBtn}</header><h1>${rival.score}</h1><p>Slå denne poengsummen i ${names[mode]} på 60 sekunder.</p><button class=play onclick="start()">Ta utfordringen</button>`
+  main.innerHTML = `<header><h2>${tr('Venneduell','Friend challenge')}</h2>${closeBtn}</header><h1>${rival.score}</h1><p>${tr('Slå denne poengsummen i ','Beat this score in ')}${names[mode]}${tr(' på 60 sekunder.',' in 60 seconds.')}</p><button class=play onclick="start()">${tr('Ta utfordringen','Accept challenge')}</button>`
 }
 function weekPage() {
   weekly = week()
   mode = 5
   const w = data.weekly.id === weekly ? data.weekly : { best: 0 }
-  main.innerHTML = `<header><h2>Ukas utfordring</h2>${closeBtn}</header><h1>Mixed</h1><p>Få 500 poeng i én runde før mandag.<br>Ukerekord · ${w.best}</p><p><em>${w.claimed ? 'Fullført ✓' : '+300 XP'}</em></p><button class=play onclick="start()">Start utfordring</button>`
+  main.innerHTML = `<header><h2>${tr('Ukas utfordring','Weekly challenge')}</h2>${closeBtn}</header><h1>Mixed</h1><p>${tr('Få 500 poeng i én runde før mandag.','Score 500 points in one round before Monday.')}<br>${tr('Ukerekord','Weekly best')} · ${w.best}</p><p><em>${w.claimed ? tr('Fullført ✓','Complete ✓') : '+300 XP'}</em></p><button class=play onclick="start()">${tr('Start utfordring','Start challenge')}</button>`
 }
 function chart() {
   const a = data.history.slice(-12),
     top = Math.max(1, ...a.map((x) => x.score))
   return a.length
-    ? `<small>Siste runder · Eldste først</small><div class=chart>${a.map((x) => `<div style="height:${Math.max(4, (x.score / top) * 100)}%;background:${colors[x.mode]}" title="${names[x.mode]} · ${x.score}"></div>`).join('')}</div>`
+    ? `<small>${tr('Siste runder · Eldste først','Recent rounds · Oldest first')}</small><div class=chart>${a.map((x) => `<div style="height:${Math.max(4, (x.score / top) * 100)}%;background:${colors[x.mode]}" title="${names[x.mode]} · ${x.score}"></div>`).join('')}</div>`
     : ''
 }
 function badges() {
   return [
-    ['Første runde', data.rounds >= 1],
-    ['10 på rad', data.peak >= 10],
-    ['Fever · 50 på rad', data.peak >= 50],
-    ['Poeng i alle moduser', data.best.every(Boolean)],
-    ['Tre daglige på rad', data.streak >= 3],
-    ['1000 poeng i én runde', Math.max(...data.best) >= 1000],
+    [tr('Første runde','First round'), data.rounds >= 1],
+    [tr('10 på rad','10 in a row'), data.peak >= 10],
+    [tr('Fever · 50 på rad','Fever · 50 in a row'), data.peak >= 50],
+    [tr('Poeng i alle moduser','Score in every mode'), data.best.every(Boolean)],
+    [tr('Tre daglige på rad','Three daily wins in a row'), data.streak >= 3],
+    [tr('1000 poeng i én runde','1000 points in one round'), Math.max(...data.best) >= 1000],
   ]
 }
 function profile() {
-  main.innerHTML = `<header><h2>${title()}</h2>${closeBtn}</header>${progress()}<p>${streak()} dager på rad · Beste combo ${data.peak}</p>
+  main.innerHTML = `<header><h2>${title()}</h2>${closeBtn}</header>${progress()}<p>${streak()}${tr(' dager på rad · Beste combo ','-day streak · Best combo ')}${data.peak}</p>
  <div class=panel>${badges()
    .map(
      ([label, ok]) => `<div class=row>${label}<em>${ok ? '✓' : '–'}</em></div>`,
    )
    .join('')}</div>
- <small>Neontema · Låses opp med nivå</small><div class=pair>${themes
+ <small>${tr('Neontema · Låses opp med nivå','Neon themes · Unlock as you level up')}</small><div class=pair>${themes
    .map((color, i) => {
      const min = [1, 2, 5, 10][i]
-     return `<button style="color:${color}" ${rank() < min ? 'disabled' : ''} onclick="data.theme=${i};save();document.body.style.setProperty('--l',themes[data.theme]);profile()">${i === data.theme ? '✓' : rank() >= min ? '●' : 'Nivå ' + min}</button>`
+     return `<button style="color:${color}" ${rank() < min ? 'disabled' : ''} onclick="data.theme=${i};save();document.body.style.setProperty('--l',themes[data.theme]);profile()">${i === data.theme ? '✓' : rank() >= min ? '●' : tr('Nivå ','Level ') + min}</button>`
    })
    .join('')}</div>`
 }
 function menu() {
-  main.innerHTML = `<header><h2>Meny</h2><small>v${version}</small>${closeBtn}</header>
- <button class=play onclick="profile()">${title()} · Nivå ${rank()}</button>
- <button onclick="stats()">${icon(8)} Statistikk</button>
- <button onclick="weekPage()">${icon(11)} Ukas utfordring</button>
- ${navigator.vibrate ? '<button onclick="data.vibrate=!data.vibrate;save();menu()">Vibrasjon · ' + (data.vibrate ? 'På' : 'Av') + '</button>' : ''}
- <button onclick="news()">Nytt i spillet</button>
+  main.innerHTML = `<header><h2>${tr('Meny','Menu')}</h2><small>v${version}</small>${closeBtn}</header>
+ <button class=play onclick="profile()">${title()} · ${tr('Nivå','Level')} ${rank()}</button>
+ <button onclick="stats()">${icon(8)} ${tr('Statistikk','Stats')}</button>
+ <button onclick="weekPage()">${icon(11)} ${tr('Ukas utfordring','Weekly challenge')}</button>
+ ${navigator.vibrate ? '<button onclick="data.vibrate=!data.vibrate;save();menu()">' + tr('Vibrasjon','Haptics') + ' · ' + (data.vibrate ? tr('På','On') : tr('Av','Off')) + '</button>' : ''}
+ <button onclick="switchLanguage()">${tr("Språk · English","Language · Norsk")}</button>
+ <button onclick="news()">${tr('Nytt i spillet','What’s new')}</button>
  <button onclick="updateGame(this)">↻ Update game</button>
- <p role=status>Hent siste versjon. Rekorder og XP beholdes.</p>`
+ <p role=status>${tr('Hent siste versjon. Rekorder og XP beholdes.','Get the latest version. Your records and XP stay safe.')}</p>`
 }
 function news() {
-  main.innerHTML = `<header><h2>Nytt i v${version}</h2>${closeBtn}</header><div class=panel><b>Hold comboen i gang</b><p>5, 10, 20, 30 og 50 på rad gir henholdsvis ×1,5, ×2, ×3, ×4 og ×5. En bom nullstiller bonusen.</p><b>Spill mot venner</b><p>Del en duell etter runden. Mixed bytter modus hvert tiende sekund.</p><b>Lås opp farger</b><p>Finn temaer og medaljer under nivået ditt i menyen. 500 XP gir ett nivå, opp til nivå 100.</p></div><button class=play onclick="menu()">Meny</button>`
+  main.innerHTML = `<header><h2>${tr('Nytt i v','New in v')}${version}</h2>${closeBtn}</header><div class=panel><b>${tr('Hold comboen i gang','Keep your combo going')}</b><p>${tr('5, 10, 20, 30 og 50 på rad gir henholdsvis ×1,5, ×2, ×3, ×4 og ×5. En bom nullstiller bonusen.','Reach streaks of 5, 10, 20, 30 and 50 to earn ×1.5, ×2, ×3, ×4 and ×5. A miss resets your bonus.')}</p><b>${tr('Spill mot venner','Play with friends')}</b><p>${tr('Del en duell etter runden. Mixed bytter modus hvert tiende sekund.','Share a challenge after a round. Mixed switches modes every ten seconds.')}</p><b>${tr('Lås opp farger','Unlock colors')}</b><p>${tr('Finn temaer og medaljer under nivået ditt i menyen. 500 XP gir ett nivå, opp til nivå 100.','Tap your level in the menu for themes and medals. Earn a level every 500 XP up to level 100.')}</p></div><button class=play onclick="menu()">${tr('Meny','Menu')}</button>`
 }
 openLink()
 addEventListener('hashchange', openLink)
@@ -609,7 +617,7 @@ function showUpdate() {
   if (!$('.hero') || $('#updateNotice')) return
   main.insertAdjacentHTML(
     'beforeend',
-    '<button id=updateNotice onclick="location.reload()">Ny versjon klar · Last inn</button>',
+    '<button id=updateNotice onclick="location.reload()">' + tr('Ny versjon klar · Last inn','Update ready · Reload') + '</button>',
   )
 }
 if ('serviceWorker' in navigator) {
@@ -632,7 +640,7 @@ if ('serviceWorker' in navigator) {
 async function updateGame(button) {
   const status = $('[role=status]')
   button.disabled = true
-  status.textContent = 'Henter siste versjon …'
+  status.textContent = tr('Henter siste versjon …','Getting latest version …')
   try {
     const registration = await Promise.race([
       navigator.serviceWorker.ready,
@@ -651,7 +659,7 @@ async function updateGame(button) {
     if (!success) throw Error()
     if (button.isConnected) location.reload()
   } catch {
-    status.textContent = 'Kunne ikke oppdatere. Sjekk nettet og prøv igjen.'
+    status.textContent = tr('Kunne ikke oppdatere. Sjekk nettet og prøv igjen.','Update failed. Check your connection and try again.')
     button.disabled = false
   }
 }
@@ -679,8 +687,8 @@ function card() {
   }
   line(names[mode].toUpperCase(), 525, 54)
   line(score, 730, 185, accent)
-  line('POENG', 825, 44)
-  line(correct + ' riktige   /   ' + max + ' på rad', 1160, 48)
+  line(tr('POENG','POINTS'), 825, 44)
+  line(correct + tr(' riktige   /   ',' correct   /   ') + max + tr(' på rad',' in a row'), 1160, 48)
   line('tbsolli.github.io/60secondsgame', 1260, 36, accent)
   const link = document.createElement('a')
   link.download = '60-seconds-' + score + '.png'
