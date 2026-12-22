@@ -98,3 +98,55 @@ with sync_playwright() as p:
     t.get_by_text('Start spill').wait_for()
     assert not errors
     print('Bilingual PASS')
+    # Boundary tests use a fixed board and the simulated monotonic clock.
+    js("mode=0;start();clearTimeout(timer);begin()")
+    js("end=performance.now()+5010;document.querySelector('.hit').click()")
+    assert js('score===10')
+    t.clock.run_for(175)
+    assert js("main.classList.contains('rush')")
+    js("document.querySelector('.hit').click();if(!document.querySelector('.success'))document.querySelector('.hit').click()")
+    assert js('score===30')
+    t.clock.fast_forward(5000)
+    assert js("data.history.at(-1).average>=0 && document.querySelector('.grade').textContent==='D'")
+    js("home();mode=4;start();clearTimeout(timer);begin()")
+    box=t.locator('.target').bounding_box()
+    t.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+    assert js('score===20')
+    js("home();mode=2;start();clearTimeout(timer);begin();stageHits=12")
+    for prompt in ['Finn partallet','Trykk i stigende rekkefølge']:
+        js("""name=>{
+            for(let i=0;i<100;i++){
+                next()
+                if(document.querySelector('#prompt').textContent===name)return
+            }
+            throw Error(name)
+        }""",prompt)
+        js("""()=>{const a=[...document.querySelectorAll('.board button')]
+            if(a.length===4)a.sort((b,c)=>b.textContent-c.textContent).forEach(b=>b.click())
+            else a.find(b=>Number(b.textContent)%2===0).click()
+        }""")
+        assert js("!!document.querySelector('.success')")
+    js("home();mode=5;start();clearTimeout(timer);begin();end=performance.now()+50015;combo=3;misses=0")
+    t.clock.run_for(80)
+    assert js('segment===1 && misses===0 && combo===3')
+    js('home()')
+    assert not errors
+    print('Gameplay PASS')
+    js("mode=1;start();clearTimeout(timer);begin();stageHits=12;end=performance.now()+28000;state=1000;next()")
+    assert t.locator('.board button').count()==16
+    assert 'omvendt' in t.inner_text('#prompt')
+    seq=[]
+    lit=False
+    for _ in range(70):
+        t.clock.run_for(50)
+        pos=js("Array.from(document.querySelectorAll('.board button')).findIndex(b=>b.classList.contains('hit'))")
+        if pos>=0 and not lit: seq.append(pos)
+        lit=pos>=0
+        if 'baklengs' in t.inner_text('#prompt'): break
+    assert len(seq)==5
+    for pos in reversed(seq):
+        js("i=>document.querySelectorAll('.board button')[i].click()",pos)
+    assert js('correct===1 && misses===0 && responseTimes[0]<500')
+    js('home()')
+    assert not errors
+    print('Memory PASS')

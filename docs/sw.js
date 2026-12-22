@@ -1,5 +1,5 @@
 const prefix = '60seconds-' + self.registration.scope
-const cacheName = prefix + '-1.1.0'
+const cacheName = prefix + '-1.2.0'
 const files = [
   './',
   './index.html',
@@ -23,7 +23,7 @@ self.onactivate = (e) =>
   e.waitUntil(
     (async () => {
       await self.clients.claim()
-      await caches.delete(prefix + '-1')
+      await caches.delete(prefix + '-1.1.0')
     })(),
   )
 self.onmessage = (e) => {

@@ -5,7 +5,12 @@
 Mobilspill med seks moduser og 60 sekunder per runde etter nedtellingen.
 På iOS kan du bruke Safari og velge Del → Legg til på Hjem-skjermen.
 
-## Versjon 1.0.0
+## Versjon 1.2.0
+
+- Final Rush dobler poeng de siste fem sekundene av hver runde.
+- Snittid omfatter riktige oppgaver. Visning av Memory-sekvenser er unntatt.
+- Karakterene D til S+ kombinerer poeng og treffprosent med egne terskler for hver modus. Endring siden sist bruker siste lagrede runde i samme modus blant de 30 siste rundene.
+- Velg norsk eller engelsk i menyen.
 
 - Mixed bytter hvert tiende sekund. Fem kategorier og en ekstra sprint.
 - Combo gir opptil ×5. En bom nullstiller multiplikatoren.
