@@ -1,0 +1,42 @@
+<!doctype html><html lang=no><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#090a0e"><meta name=apple-mobile-web-app-capable content=yes><link rel=manifest href=manifest.webmanifest><link rel=icon href=icon.png><link rel=apple-touch-icon href=icon.png><title>60 Seconds</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:#090a0e;color:#fafafa;font:16px Arial,sans-serif;--l:#bcff35;user-select:none;-webkit-user-select:none}
+main{width:min(92%,650px);margin:auto;padding:max(18px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.3svh,26px)}
+header,.row,button{display:flex;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+strong{font:bold italic 21px Arial;letter-spacing:-1px;margin-right:auto}
+strong i{display:inline-block;background:var(--l);width:6px;height:17px;transform:skew(-22deg);box-shadow:9px 0 var(--l),18px 0 var(--l);margin:0 17px 0 4px}
+button{background:#17191f;border:1px solid #2a2c34;color:white;border-radius:16px;cursor:pointer;font: bold 17px Arial;justify-content:center;transition:transform .1s,background .15s}
+button:active{transform:scale(.96)}button:focus-visible{outline:2px solid white}
+svg{width:23px;height:23px;flex:none}
+header button{width:44px;height:44px;border-radius:50%}
+small,section{color:#a1a4b0;font:bold 12px monospace;letter-spacing:1.5px;text-transform:uppercase}
+em{color:var(--l);font-style:normal}
+.hero{position:relative;display:grid;place-items:center;height:clamp(170px,32svh,340px)}
+canvas{position:absolute;width:100vw;height:120%;pointer-events:none;left:50%;transform:translateX(-50%)}
+.dial{position:relative;height:100%;aspect-ratio:1;container-type:size;background:radial-gradient(circle,#191e13,#0b0e0b 59%,transparent 60%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 0 26px #aeff2317)}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 4px #bfff3344)}
+.dial b{font:bold italic 44cqw/.94 Arial;letter-spacing:-2cqw;padding-right:4cqw}
+.dial small{color:var(--l);font-size:4.7cqw;letter-spacing:1.2cqw;margin:2cqw 0 0 1cqw}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mode{height:clamp(78px,11.5svh,116px);flex-direction:column;position:relative;background:linear-gradient(135deg,#1b1d24,#14151b)}
+.mode svg{width:32px;height:32px;color:var(--c);filter:drop-shadow(0 0 10px color-mix(in srgb,currentColor 25%,transparent))}
+.on{border-color:var(--l);background:#1b2411;box-shadow:inset 0 0 22px #bdff3510;color:var(--l)}
+.on:after{content:'✓';position:absolute;top:8px;right:8px;background:var(--l);color:black;font-size:12px;width:16px;line-height:16px;border-radius:50%}
+.play,.hit{background:var(--l);color:#101307;border:0}
+.play{min-height:clamp(54px,7.6svh,72px);font-size:20px;box-shadow:0 5px 30px #baff3514}
+.daily{padding:16px;text-align:left;gap:14px;background:linear-gradient(110deg,#202219,#15161b 65%)}
+.daily span{margin-right:auto}.daily div{font:14px Arial;color:#aaaeb8;margin-top:5px}
+.daily svg:first-child{width:30px;height:30px;color:var(--l)}
+section{display:flex;align-items:center;gap:14px}
+.track{background:#26282f;height:5px;border-radius:5px;flex:1;overflow:hidden}
+.track div{height:100%;background:var(--l);transform-origin:left}
+h1,h2,p{text-align:center;margin:0}h1{font:bold italic 60px Arial;color:var(--l)}p{color:#bbbfc9;line-height:1.5}
+.board{height:min(89vw,48svh,460px);aspect-ratio:1;align-self:center;display:grid;gap:8px;position:relative}
+.board button{font-size:clamp(20px,6vw,34px)}
+.board .target{position:absolute;border-radius:100%;box-shadow:0 0 24px #bdff3555,inset 0 0 0 6px #141811; border:3px solid var(--l)}
+.panel{padding:20px;background:#15171c;border-radius:18px;display:grid;gap:18px}
+@media(max-width:500px){.mode{font-size:15px}.grid{gap:8px}.daily{font-size:16px}.daily div{font-size:13px}strong{font-size:18px}.mode svg{width:28px;height:28px}}
+</style>
+<main></main><script src=game.js></script></html>
