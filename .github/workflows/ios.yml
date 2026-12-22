@@ -1,0 +1,32 @@
+name: iOS Simulator
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ios-preview]
+    paths: ['ios/**', 'docs/**', 'package*.json', 'prepare.mjs', 'capacitor.config.json', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci && npm run sync
+      - name: Compile unsigned simulator app
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          cd build/Build/Products/Debug-iphonesimulator
+          test -s App.app/public/game.js
+          ditto -c -k --keepParent App.app "$GITHUB_WORKSPACE/60Seconds-simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 60Seconds-simulator
+          path: 60Seconds-simulator.zip
+          retention-days: 7
