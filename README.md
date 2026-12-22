@@ -1,1 +1,25 @@
-# 60secondsgame
+# 60 Seconds
+
+[Spill på GitHub Pages](https://tbsolli.github.io/60secondsgame/)
+
+Mobilspill med seks moduser og 60 sekunder per runde etter nedtellingen.
+På iOS kan du bruke Safari og velge Del → Legg til på Hjem-skjermen.
+
+## Versjon 1.0.0
+
+- Mixed bytter hvert tiende sekund. Fem kategorier og en ekstra sprint.
+- Combo gir opptil ×5. En bom nullstiller multiplikatoren.
+- Daglige mål følger lokal dato. Ukas utfordring skifter mandag.
+- Statistikk, rekorder, temaer og XP lagres i nettleseren. Sletting av nettstedsdata sletter progresjonen.
+- Vennedueller deler modus, startverdi for tilfeldig oppgavevalg og poeng i URL-fragmentet. Oppgaver tilpasses prestasjonen. Resultatet er selvrapportert og kan endres av avsenderen.
+- Ingen konto, sentral resultatliste eller synkronisering mellom enheter.
+
+## Utvikling
+
+Kjør `python -m http.server 3000 --directory docs` og åpne localhost på port 3000.
+Kjør `python test.py` med Python Playwright og Chromium installert.
+Testene bruker simulert tid og midlertidig nettleserlagring.
+
+GitHub Pages publiserer fra main, mappen docs. Ved ny versjon oppdateres
+versjonen i game.js og cacheName i sw.js. Legg nye statiske ressurser i files.
+Kontroller Meny → Update game samt frakoblet oppstart etter publisering.
