@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   simulator:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
@@ -30,3 +30,11 @@ jobs:
           name: 60Seconds-simulator
           path: 60Seconds-simulator.zip
           retention-days: 7
+      - name: Launch on iPhone and iPad
+        run: bash ios/preview.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/*.png
+          retention-days: 14
