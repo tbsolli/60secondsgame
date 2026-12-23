@@ -1,17 +1,27 @@
+<p align="center"><img src="docs/icon.png" width="96" alt="60 Seconds-spillikon"></p>
+
 # 60 Seconds
 
-[Spill på GitHub Pages](https://tbsolli.github.io/60secondsgame/)
+**60 sekunder. Seks moduser. Én ny rekord.**
 
-Mobilspill med seks moduser og 60 sekunder per runde etter nedtellingen.
+**[▶ Spill nå](https://tbsolli.github.io/60secondsgame/)** · [Utvikling](#utvikling) · [iOS](IOS.md) · [Alle prosjekter](https://tbsolli.github.io/)
+
+Mobil hjernetrim med raske runder, kombopoeng, daglige mål og vennedueller.
+
+| Modus | Modus | Modus |
+| --- | --- | --- |
+| Reflex | Memory | Numbers |
+| Logic | Precision | Mixed |
+
+Du har 60 sekunder per runde etter nedtellingen.
 På iOS kan du bruke Safari og velge Del → Legg til på Hjem-skjermen.
 
-## Versjon 1.2.0
+## Dette får du i v1.2.0
 
 - Final Rush dobler poeng de siste fem sekundene av hver runde.
 - Snittid omfatter riktige oppgaver. Visning av Memory-sekvenser er unntatt.
 - Karakterene D til S+ kombinerer poeng og treffprosent med egne terskler for hver modus. Endring siden sist bruker siste lagrede runde i samme modus blant de 30 siste rundene.
 - Velg norsk eller engelsk i menyen.
-
 - Mixed bytter hvert tiende sekund. Fem kategorier og en ekstra sprint.
 - Combo gir opptil ×5. En bom nullstiller multiplikatoren.
 - Daglige mål følger lokal dato. Ukas utfordring skifter mandag.
